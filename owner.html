@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101112"><title>OWNER · WINE EDITOR</title>
+<style>
+:root{color-scheme:dark;--bg:#101112;--panel:#191b1e;--line:#2b2e32;--muted:#92979e;--white:#f6f6f3;--accent:#d8dadd;--good:#72d6a0;--bad:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#34383e 0,transparent 45%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input{font:inherit}.wrap{width:min(1080px,calc(100% - 32px));margin:auto;padding:30px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}.brand{font-weight:800;letter-spacing:.16em}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.24em;margin-top:5px}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px}.hero{margin:30px 0}.eyebrow{color:#bfc3c8;letter-spacing:.18em;font-size:11px}.hero h1{font-size:clamp(30px,6vw,54px);margin:10px 0}.hero p{color:var(--muted);line-height:1.8;max-width:620px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#1d2023,#151719);border:1px solid var(--line);border-radius:18px;padding:22px;min-height:150px}.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}.status{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:12px;color:var(--good)}.dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}a,.btn{border:1px solid #555a60;border-radius:11px;padding:11px 16px;color:var(--white);text-decoration:none;background:#25292d;cursor:pointer}.btn.primary{background:#eceeed;color:#111;border-color:#eceeed;font-weight:700}.btn:hover,a:hover{filter:brightness(1.15)}.login{max-width:410px;margin:12vh auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 20px 70px #0008}.login h1{margin:0 0 8px}.login p{color:var(--muted);line-height:1.7;font-size:13px}.login input{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:#101214;color:white;margin:12px 0}.login button{width:100%}.error{color:var(--bad);min-height:22px;font-size:12px}.hidden{display:none!important}.foot{color:#777d84;font-size:11px;margin-top:28px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{width:min(100% - 24px,1080px);padding-top:20px}.card{min-height:unset}.top{margin-bottom:22px}}
+</style></head>
+<body>
+<main class="wrap">
+<header class="top"><div class="brand">WINE <span style="color:#aeb3b9">EDITOR</span><small>OWNER CONTROL CENTER · V2</small></div><span class="pill">PRIVATE ACCESS</span></header>
+<section id="login" class="login"><div class="eyebrow">OWNER AUTHENTICATION</div><h1>دخول المالك</h1><p>لوحة التحكم الخاصة بمالك WINE EDITOR. الجلسة محمية بكوكيز آمنة من جهة الخادم.</p><form id="loginForm"><input id="password" type="password" autocomplete="current-password" placeholder="كلمة مرور المالك" required><button class="btn primary" type="submit">دخول لوحة التحكم</button><div class="error" id="error" role="alert"></div></form></section>
+<section id="dashboard" class="hidden">
+<div class="hero"><div class="eyebrow">SYSTEM OVERVIEW / 01</div><h1>أهلاً بعودتك، OWNER.</h1><p>مركز متابعة WINE EDITOR V2. من هنا تقدر تراجع حالة المحررات وخدمة الذكاء الاصطناعي وتوصل للمشروع بسرعة.</p></div>
+<div class="grid">
+<article class="card"><h3>محرر الصور</h3><p>تعديل محلي، فلاتر، قصّ، نصوص، إزالة لون الخلفية، وتصدير الصور.</p><div class="status"><i class="dot"></i> متاح</div></article>
+<article class="card"><h3>محرر الفيديو</h3><p>قصّ المقاطع، سرعة التشغيل، فلاتر، إضافة موسيقى، وتصدير WebM حسب دعم المتصفح.</p><div class="status"><i class="dot"></i> متاح</div></article>
+<article class="card"><h3>ذكاء التعديل</h3><p id="aiStatus">جاري فحص إعداد خدمة الذكاء الاصطناعي…</p><div class="status" id="aiBadge"><i class="dot"></i><span>جاري الفحص</span></div></article>
+<article class="card"><h3>حماية المالك</h3><p>التحقق من كلمة المرور يتم على الخادم. لا يتم وضع كلمة المرور داخل ملفات الواجهة أو المستودع.</p><div class="status"><i class="dot"></i> جلسة موثقة</div></article>
+</div>
+<div class="actions"><a href="/">فتح المحرر ↗</a><a href="https://github.com/wine48917-prog/Wine-editor-v2" target="_blank" rel="noopener">مستودع GitHub ↗</a><button class="btn" id="logout">تسجيل الخروج</button></div>
+<div class="foot">WINE EDITOR V2 · OWNER AREA · معلومات الحالة تعكس إعدادات النشر فقط، ولا تعرض بيانات مستخدمين غير متاحة للنظام.</div>
+</section>
+</main>
+<script>
+const login=document.getElementById('login'),dash=document.getElementById('dashboard'),form=document.getElementById('loginForm'),error=document.getElementById('error');
+async function check(){try{const r=await fetch('/api/owner-auth',{credentials:'same-origin'});if(r.ok){const d=await r.json();show(d)}else show()}catch{show()}}
+function show(d){login.classList.toggle('hidden',!!d);dash.classList.toggle('hidden',!d);if(d){const ready=d.features?.aiEditing;document.getElementById('aiStatus').textContent=ready?'مفتاح الخدمة موجود في إعدادات Vercel.':'مفتاح الخدمة غير مضبوط في إعدادات Vercel.';const badge=document.getElementById('aiBadge');badge.style.color=ready?'var(--good)':'var(--bad)';badge.querySelector('span').textContent=ready?'مهيأ':'يحتاج إعداد';}}
+form.addEventListener('submit',async e=>{e.preventDefault();error.textContent='';const button=form.querySelector('button');button.disabled=true;button.textContent='جاري التحقق…';try{const r=await fetch('/api/owner-auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('password').value})});const d=await r.json();if(!r.ok)throw new Error(d.error||'تعذر تسجيل الدخول');document.getElementById('password').value='';show({features:{aiEditing:false}});await check()}catch(err){error.textContent=err.message}finally{button.disabled=false;button.textContent='دخول لوحة التحكم'}});
+document.getElementById('logout').onclick=async()=>{await fetch('/api/owner-auth',{method:'DELETE'});show()};
+check();
+</script></body></html>
